@@ -112,14 +112,12 @@ function initializeApp() {
  * Initialize users with default password for "Agilson"
  */
 function initializeUsers() {
-    const users = loadFromStorage(USERS_KEY);
-    if (!users) {
-        const defaultUsers = {
-            'Agilson': { password: DEFAULT_PASSWORD, registered: true },
-            'Matheus': { password: null, registered: false }
-        };
-        saveToStorage(USERS_KEY, defaultUsers);
-    }
+    // RESET: Force both users to re-register passwords
+    const defaultUsers = {
+        'Agilson': { password: null, registered: false },
+        'Matheus': { password: null, registered: false }
+    };
+    saveToStorage(USERS_KEY, defaultUsers);
 }
 
 /**
